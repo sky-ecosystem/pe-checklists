@@ -153,8 +153,7 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
       * [ ] Relevant `Status`, `Chain`, `Address`, and `isFactory` cells have the intended values
   * [ ] Run `make safeharbor-generate` with `ETH_RPC_URL` set to Ethereum mainnet or the intended pre-cast fork, even if no SafeHarbor updates are requested in the Exec Sheet
     * [ ] The command reports no validation warnings
-    * IF validation warnings are reported
-      * [ ] Stop the crafting process and notify Governance Facilitators
+    * IF validation warnings are reported, stop the crafting process and notify Governance Facilitators
     * [ ] IF SafeHarbor updates are requested in the Exec Sheet, the generated changes exactly match the requested updates, including removals
     * [ ] OTHERWISE, the command reports no updates
 * Add comments to the spell based on the relevant [Exec Sheet](https://docs.google.com/spreadsheets/d/1w_z5WpqxzwreCcaveB2Ye1PP5B8QAHDglzyxKHG3CHw)
@@ -336,8 +335,7 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
     * [ ] The command passes with no SafeHarbor updates or validation warnings
     * [ ] The command exit code is `0`
     * [ ] The reported commit matches the latest spell commit in the PR
-    * IF validation warnings are reported
-      * [ ] Stop the crafting process and notify Governance Facilitators
+    * IF validation warnings are reported, stop the crafting process and notify Governance Facilitators
 * [ ] Notify the reviewers (e.g. "Exec Hash is added, reviews are addressed")
 * [ ] IF there is new commit with spell code update, redo the "Octane Review" section above
 
@@ -383,8 +381,7 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
 * SafeHarbor Agreement post-cast reconciliation
   * [ ] Run `make safeharbor-verify` with `ETH_RPC_URL` set to the Testnet RPC, even if the spell contains no SafeHarbor updates
     * [ ] The Agreement matches the approved Sheet with no updates or validation warnings
-    * IF validation warnings are reported
-      * [ ] Stop the crafting process and notify Governance Facilitators
+    * IF validation warnings are reported, stop the crafting process and notify Governance Facilitators
 * [ ] Archive Spell via `make archive-spell` for the current date (or `make archive-spell date="YYYY-MM-DD"`) using Target Date inside the Exec Doc
 * [ ] Commit & push changes for review
 * [ ] Wait for CI to PASS

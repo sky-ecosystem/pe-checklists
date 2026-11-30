@@ -108,8 +108,7 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
       * [ ] Relevant `Status`, `Chain`, `Address`, and `isFactory` cells have the intended values
   * [ ] Run `make safeharbor-generate` with `ETH_RPC_URL` set to Ethereum mainnet or the intended pre-cast fork, even if no SafeHarbor updates are requested in the Exec Sheet
     * [ ] The command reports no validation warnings
-    * IF validation warnings are reported
-      * [ ] Stop the review process and notify Governance Facilitators
+    * IF validation warnings are reported, stop the review process and notify Governance Facilitators
     * [ ] IF SafeHarbor updates are requested in the Exec Sheet, the generated changes exactly match the requested updates, including removals
     * [ ] OTHERWISE, the command reports no updates
 * Spell description
@@ -537,8 +536,7 @@ _Insert your local test logs here_
       ```
       _Insert the full `make safeharbor-test-spell` output here_
       ```
-    * IF validation warnings are reported
-      * [ ] Stop the review process and notify Governance Facilitators
+    * IF validation warnings are reported, stop the review process and notify Governance Facilitators
 * [ ] The commit reviewed in this checklist matches the latest commit in the spell PR
   _Insert latest reviewed commit hash_
 * IF new commits are present after the previous review
@@ -609,8 +607,7 @@ _Insert your local test logs here_
   * [ ] No out-of-gas errors are present
   * [ ] Independently run `make safeharbor-verify` with `ETH_RPC_URL` set to the Testnet RPC, even if the spell contains no SafeHarbor updates
     * [ ] The Agreement matches the approved Sheet with no updates or validation warnings
-    * IF validation warnings are reported
-      * [ ] Stop the review process and notify Governance Facilitators
+    * IF validation warnings are reported, stop the review process and notify Governance Facilitators
 * Archive checks
   * [ ] `make diff-archive-spell` for current date or `make diff-archive-spell date="YYYY-MM-DD"`
   * [ ] Ensure date corresponds to target Exec Doc date
