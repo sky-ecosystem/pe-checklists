@@ -608,7 +608,7 @@ _Insert your local test logs here_
     * IF validation warnings are reported
       * [ ] Stop the review process and notify Governance Facilitators
 * Archive checks
-  * [ ] IF this is a regular spell, run `make diff-archive-spell` for the current date or `make diff-archive-spell date="YYYY-MM-DD"` for a specific date
+  * [ ] IF archiving a regular spell, run `make diff-archive-spell` for the current date or `make diff-archive-spell date="YYYY-MM-DD"` for a specific date
   * [ ] OTHERWISE, for an out-of-schedule spell, run `make diff-archive-spell date="YYYY-MM-DD-oos"`
   * [ ] Ensure the date matches the Target Date in the Exec Doc
 * Tests
