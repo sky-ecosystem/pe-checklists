@@ -100,7 +100,6 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
   * [ ] Office hours value matches the Exec Sheet
   * [ ] 30 days spell expiry set in the constructor (`block.timestamp + 30 days`)
 * SafeHarbor update checks
-  * [ ] Check the Exec Sheet to determine whether SafeHarbor updates are requested
   * IF SafeHarbor updates are requested in the Exec Sheet
     * [ ] Independently verify the requested updates against the approved [SafeHarbor Sheet](https://docs.google.com/spreadsheets/d/1e_KOYOeBGaA5EG3Xqco6lOP_a0zV4Vrm3w5-dqFk00U)
       * [ ] Account additions, removals, and scopes match the instructions and their linked sources
