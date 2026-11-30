@@ -608,8 +608,8 @@ _Insert your local test logs here_
     * IF validation warnings are reported
       * [ ] Stop the review process and notify Governance Facilitators
 * Archive checks
-  * [ ] Run `make diff-archive-spell` for the current date or `make diff-archive-spell date="YYYY-MM-DD"` for a specific date
-  * [ ] IF this is an out-of-schedule spell, run `make diff-archive-spell date="YYYY-MM-DD-oos"` instead
+  * [ ] IF this is a regular spell, run `make diff-archive-spell` for the current date or `make diff-archive-spell date="YYYY-MM-DD"` for a specific date
+  * [ ] OTHERWISE, for an out-of-schedule spell, run `make diff-archive-spell date="YYYY-MM-DD-oos"`
   * [ ] Ensure the date matches the Target Date in the Exec Doc
 * Tests
   * [ ] Ensure that the `DssExecLib` address inside `foundry.toml` is not being modified by the spell PR

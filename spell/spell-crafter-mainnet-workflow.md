@@ -382,8 +382,8 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
     * IF validation warnings are reported
       * [ ] Stop the crafting process and notify Governance Facilitators
 * Archive the spell using the Target Date from the Exec Doc
-  * [ ] Run `make archive-spell` for the current date or `make archive-spell date="YYYY-MM-DD"` for a specific date
-  * [ ] IF this is an out-of-schedule spell, run `make archive-spell date="YYYY-MM-DD-oos"` instead
+  * [ ] IF this is a regular spell, run `make archive-spell` for the current date or `make archive-spell date="YYYY-MM-DD"` for a specific date
+  * [ ] OTHERWISE, for an out-of-schedule spell, run `make archive-spell date="YYYY-MM-DD-oos"`
 * [ ] Commit & push changes for review
 * [ ] Wait for CI to PASS
 * [ ] Post a comment inside the PR containing:
