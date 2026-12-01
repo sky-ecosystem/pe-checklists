@@ -171,8 +171,9 @@
 - [ ] Global `Line` is adjusted accordingly
 - [ ] Remaining debt of the PSM urn is wiped via `vat.grab(ilk, psm, MCD_PAUSE_PROXY, MCD_VOW, -ink, -art)`
     - [ ] `ink` and `art` are read from `vat.urns(ilk, psm)` at execution time
-    - [ ] `ink` for the PSM is set to 0 on `MCD_VAT` after execution, UNLESS there has been a donation
+    - [ ] `ink` for the PSM is set to 0 on `MCD_VAT` after execution
     - [ ] `art` for the PSM and `Art` for the ilk are set to 0 on `MCD_VAT` after execution
+- [ ] IF gem was donated, the remaining gem balance is handled as instructed in the Exec Sheet
 - [ ] ilk is removed from `ILK_REGISTRY`
 - [ ] IF ilk is present in `LINE_MOM` (`lineMom.ilks(ilk) == 1`), it is removed
 - [ ] `GemJoin` is caged (`live` is set to `0`)
