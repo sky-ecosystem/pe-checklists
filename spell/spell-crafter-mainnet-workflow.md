@@ -333,11 +333,8 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
   * [ ] Once the Octane analysis is finished on the latest in-scope commit or a later commit in the spell PR, review every finding and either resolve it or mark it as acknowledged with a classification and reasoning
     * [ ] IF any blocking issue was found, raise it to the current spell group
     * [ ] IF any findings were addressed in the PR, the commit of the change should be added in the comment
-  * [ ] Keep a record of every analysis reviewed for this spell PR (including analyses from previous rounds)
-    ```
-    Reviewed analyses (analysis number - commit hash):
-    _Insert analysis number_ - _Insert commit hash_
-    ```
+  * [ ] LIST every analysis reviewed for this spell PR (including analyses from previous rounds)
+    - Analysis number (commit hash)
   * [ ] Notify reviewers once the final analysis review is complete by providing the vulnerabilities-view URL of every analysis reviewed for this spell PR using:
   `https://app.octane.security/projects/p/fa7414c7-d44a-4a2d-b767-2ed7462547a5/analysis/<ANALYSIS_NUMBER>/vulnerabilities?visibility=ALL`
 * [ ] Make sure all review comments are either addressed or explicitly answered
@@ -350,7 +347,7 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
     * IF validation warnings are reported
       * [ ] Stop the crafting process and notify Governance Facilitators
 * [ ] Notify the reviewers (e.g. "Exec Hash is added, reviews are addressed")
-* [ ] IF any new commit changes a file in the analysis scope or the contracts used by the spell, redo the "Octane Review" section above
+* [ ] IF a PR update changes the spell source, its dependencies, or its build configuration, redo the "Octane Review" section above
 
 ## Deployment Stage
 
