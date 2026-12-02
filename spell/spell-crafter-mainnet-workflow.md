@@ -334,7 +334,7 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
     * [ ] The command passes with no SafeHarbor updates or validation warnings
     * [ ] The command exit code is `0`
     * [ ] The reported commit matches the latest spell commit in the PR
-    * IF validation warnings are reported, stop the crafting process and notify Governance Facilitators
+    * [ ] IF validation warnings are reported, stop the crafting process and notify Governance Facilitators
 * [ ] Notify the reviewers (e.g. "Exec Hash is added, reviews are addressed")
 * [ ] IF there is new commit with spell code update, redo the "Octane Review" section above
 
