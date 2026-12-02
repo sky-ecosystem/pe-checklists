@@ -152,7 +152,7 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
       * [ ] Relevant `Status`, `Chain`, `Address`, and `isFactory` cells have the intended values
   * [ ] Run `make safeharbor-generate` with `ETH_RPC_URL` set to Ethereum mainnet or the intended pre-cast fork, even if no SafeHarbor updates are requested in the Exec Sheet
     * [ ] The command reports no validation warnings
-    * IF validation warnings are reported, stop the crafting process and notify Governance Facilitators
+    * [ ] IF validation warnings are reported, stop the crafting process and notify Governance Facilitators
     * [ ] IF SafeHarbor updates are requested in the Exec Sheet, the generated changes exactly match the requested updates, including removals
     * [ ] OTHERWISE, the command reports no updates
 * Add comments to the spell based on the relevant [Exec Sheet](https://docs.google.com/spreadsheets/d/1w_z5WpqxzwreCcaveB2Ye1PP5B8QAHDglzyxKHG3CHw)
