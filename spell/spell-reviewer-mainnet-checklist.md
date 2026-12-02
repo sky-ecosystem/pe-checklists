@@ -534,7 +534,7 @@ _Insert your local test logs here_
       ```
       _Insert the full `make safeharbor-test-spell` output here_
       ```
-    * IF validation warnings are reported, stop the review process and notify Governance Facilitators
+    * [ ] IF validation warnings are reported, stop the review process and notify Governance Facilitators
 * [ ] The commit reviewed in this checklist matches the latest commit in the spell PR
   _Insert latest reviewed commit hash_
 * IF new commits are present after the previous review
