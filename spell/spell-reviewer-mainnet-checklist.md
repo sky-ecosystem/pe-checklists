@@ -605,7 +605,7 @@ _Insert your local test logs here_
   * [ ] No out-of-gas errors are present
   * [ ] Independently run `make safeharbor-verify` with `ETH_RPC_URL` set to the Testnet RPC, even if the spell contains no SafeHarbor updates
     * [ ] The Agreement matches the approved Sheet with no updates or validation warnings
-    * IF validation warnings are reported, stop the review process and notify Governance Facilitators
+    * [ ] IF validation warnings are reported, stop the review process and notify Governance Facilitators
 * Archive checks
   * [ ] `make diff-archive-spell` for current date or `make diff-archive-spell date="YYYY-MM-DD"`
   * [ ] Ensure date corresponds to target Exec Doc date
