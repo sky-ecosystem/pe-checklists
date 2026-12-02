@@ -380,7 +380,7 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
 * SafeHarbor Agreement post-cast reconciliation
   * [ ] Run `make safeharbor-verify` with `ETH_RPC_URL` set to the Testnet RPC, even if the spell contains no SafeHarbor updates
     * [ ] The Agreement matches the approved Sheet with no updates or validation warnings
-    * IF validation warnings are reported, stop the crafting process and notify Governance Facilitators
+    * [ ] IF validation warnings are reported, stop the crafting process and notify Governance Facilitators
 * [ ] Archive Spell via `make archive-spell` for the current date (or `make archive-spell date="YYYY-MM-DD"`) using Target Date inside the Exec Doc
 * [ ] Commit & push changes for review
 * [ ] Wait for CI to PASS
