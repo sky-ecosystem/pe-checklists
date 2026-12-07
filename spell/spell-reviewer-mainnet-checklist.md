@@ -619,8 +619,9 @@ _Insert your local test logs here_
     * [ ] The Agreement matches the approved Sheet with no updates or validation warnings
     * [ ] IF validation warnings are reported, stop the review process and notify Governance Facilitators
 * Archive checks
-  * [ ] `make diff-archive-spell` for current date or `make diff-archive-spell date="YYYY-MM-DD"`
-  * [ ] Ensure date corresponds to target Exec Doc date
+  * [ ] IF this is a regular spell, run `make diff-archive-spell` for the current date or `make diff-archive-spell date="YYYY-MM-DD"` for a specific date
+  * [ ] OTHERWISE, for an out-of-schedule spell, run `make diff-archive-spell date="YYYY-MM-DD-oos"`
+  * [ ] Ensure the date matches the Target Date in the Exec Doc
 * Tests
   * [ ] Ensure that the `DssExecLib` address inside `foundry.toml` is not being modified by the spell PR
   * [ ] Check all CI tests are passing as at the latest commit

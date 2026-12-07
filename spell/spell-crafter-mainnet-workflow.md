@@ -392,7 +392,9 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
   * [ ] Run `make safeharbor-verify` with `ETH_RPC_URL` set to the Testnet RPC, even if the spell contains no SafeHarbor updates
     * [ ] The Agreement matches the approved Sheet with no updates or validation warnings
     * [ ] IF validation warnings are reported, stop the crafting process and notify Governance Facilitators
-* [ ] Archive Spell via `make archive-spell` for the current date (or `make archive-spell date="YYYY-MM-DD"`) using Target Date inside the Exec Doc
+* Archive the spell using the Target Date from the Exec Doc
+  * [ ] IF archiving a regular spell, run `make archive-spell` for the current date or `make archive-spell date="YYYY-MM-DD"` for a specific date
+  * [ ] OTHERWISE, for an out-of-schedule spell, run `make archive-spell date="YYYY-MM-DD-oos"`
 * [ ] Commit & push changes for review
 * [ ] Wait for CI to PASS
 * [ ] Post a comment inside the PR containing:
