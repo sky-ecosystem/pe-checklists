@@ -78,7 +78,7 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
           Affects release under review: Yes / No / Unclear — _Insert rationale_
           Linked official sources: None / _Insert URLs and outcome_
           ```
-    * [ ] Copy the workflow-level Foundry settings from the local `.github/foundry-ci.env` into the block below
+    * [ ] Use the local `.github/foundry-ci.env` as the reference for the CI-pinned Foundry release and copy its values into the block below
       ```text
       FOUNDRY_RELEASE=vMAJOR.MINOR.PATCH
       FOUNDRY_IGNORE_AGE=0/1
@@ -106,9 +106,10 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
     * [ ] Ensure `FOUNDRY_RELEASE` in `.github/foundry-ci.env` matches the required release, updating it if necessary
     * [ ] IF a cooling-period waiver was approved, ensure `FOUNDRY_IGNORE_AGE` is `1`, updating it if necessary
     * [ ] OTHERWISE, ensure `FOUNDRY_IGNORE_AGE` is `0`, updating it if necessary
-    * [ ] Confirm that the `Load Foundry settings` step in `.github/workflows/tests.yaml` reads `.github/foundry-ci.env` before installation
-    * [ ] Confirm that the `Install Foundry` step in `.github/workflows/tests.yaml` runs `make install-foundry release="${FOUNDRY_RELEASE}" ignore-age="${FOUNDRY_IGNORE_AGE}"`
-    * [ ] Confirm that the `Verify Foundry` step in `.github/workflows/tests.yaml` runs `make verify-foundry release="${FOUNDRY_RELEASE}" ignore-age="${FOUNDRY_IGNORE_AGE}"`
+    * [ ] Confirm that the `Tests` workflow (`.github/workflows/tests.yaml`) installs and verifies the pinned Foundry release from `.github/foundry-ci.env`
+      * [ ] Confirm that the `Load Foundry settings` step reads `.github/foundry-ci.env` before the install step
+      * [ ] Confirm that the `Install Foundry` step uses the values from `.github/foundry-ci.env` to run `make install-foundry release="${FOUNDRY_RELEASE}" ignore-age="${FOUNDRY_IGNORE_AGE}"`
+      * [ ] Confirm that the `Verify Foundry` step uses the values from `.github/foundry-ci.env` to run `make verify-foundry release="${FOUNDRY_RELEASE}" ignore-age="${FOUNDRY_IGNORE_AGE}"`
   * Phase 3 — Mandatory developer installation and verification
     * [ ] Run `make install-foundry release=vMAJOR.MINOR.PATCH`; IF the required release is less than 14 days old and its cooling-period waiver was approved, include `ignore-age=1`
       ```text
@@ -143,16 +144,16 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
   * Ensure correctness of the cleanup
     * [ ] Run Tests `make test` (or `make test match=<test_name>` to inspect debug traces)
   * [ ] Commit the cleanup (e.g. `git commit -am "Base spell"`)
-* SafeHarbor source and proposed updates
-  * [ ] Verify the SafeHarbor updates requested in the Exec Sheet against the approved [SafeHarbor Sheet](https://docs.google.com/spreadsheets/d/1e_KOYOeBGaA5EG3Xqco6lOP_a0zV4Vrm3w5-dqFk00U)
-    * [ ] Account additions, removals, and scopes match the instructions and their linked sources
-    * [ ] Recovery addresses for affected chains match the linked sources
-    * [ ] Relevant `Status`, `Chain`, `Address`, and `isFactory` cells have the intended values
-  * [ ] Run `make safeharbor-generate` with `ETH_RPC_URL` set to Ethereum mainnet or the intended pre-cast fork
+* SafeHarbor update checks
+  * IF SafeHarbor updates are requested in the Exec Sheet
+    * [ ] Verify the requested updates against the approved [SafeHarbor Sheet](https://docs.google.com/spreadsheets/d/1e_KOYOeBGaA5EG3Xqco6lOP_a0zV4Vrm3w5-dqFk00U)
+      * [ ] Account additions, removals, and scopes match the instructions and their linked sources
+      * [ ] Recovery addresses for affected chains match the linked sources
+      * [ ] Relevant `Status`, `Chain`, `Address`, and `isFactory` cells have the intended values
+  * [ ] Run `make safeharbor-generate` with `ETH_RPC_URL` set to Ethereum mainnet or the intended pre-cast fork, even if no SafeHarbor updates are requested in the Exec Sheet
     * [ ] The command reports no validation warnings
-    * IF validation warnings are reported
-      * [ ] Stop the crafting process and notify Governance Facilitators
-    * [ ] All generated changes are expected, including removals
+    * [ ] IF validation warnings are reported, stop the crafting process and notify Governance Facilitators
+    * [ ] IF SafeHarbor updates are requested in the Exec Sheet, the generated changes exactly match the requested updates, including removals; OTHERWISE, the command reports no updates
 * Add comments to the spell based on the relevant [Exec Sheet](https://docs.google.com/spreadsheets/d/1w_z5WpqxzwreCcaveB2Ye1PP5B8QAHDglzyxKHG3CHw)
   * [ ] Copy every _Section text_ from the Exec Sheet as comment to the spell code
   * [ ] Surround the comment by the set of dashes (e.g. `// ----- Section text -----`)
@@ -162,7 +163,7 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
   * [ ] For every `Reasoning URL` and `Authority URL`, add prefix derived from the url itself:
     * `// Executive Vote:` if URL starts with `https://vote.sky.money/executive/`
     * `// Poll:` if URL starts with `https://vote.sky.money/polling/` or `https://snapshot.org/` or `https://snapshot.box/`
-    * `// Forum:` if URL starts with `https://forum.sky.money/t/`
+    * `// Forum:` if URL starts with `https://forum.skyeco.com/`
     * `// MIP:` if URL starts with `https://mips.makerdao.com/mips/details/`
     * `// Atlas:` if URL starts with `https://sky-atlas.io/`
   * [ ] IF an action in the spell doesn't have relevant instruction (e.g.: ChainLog version bump), add the explanation below prefixed with `// Note:`
@@ -267,7 +268,7 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
 * Exec Doc checks
   * [ ] Check that every action in the spell code is present in the Exec Doc
   * [ ] Check that every action in the Exec Doc is present in the spell code
-  * [ ] Office hours value in the Exec Doc matches the spell
+  * [ ] Office hours value in the Exec Doc matches the spell; IF the value is omitted from the Exec Doc, treat it as `false`
   * [ ] Sum of all payments in the Exec Doc matches the tests
 * Exec Doc Hash
   * [ ] Run `make exec-hash date=YYYY-MM-DD` and update spell code accordingly
@@ -292,7 +293,14 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
   * [ ] Ensure `description` date in `DssSpell.sol` matches target date inside Exec Doc
 * Octane Review
   * [ ] Find the most recent "Sky Ecosystem: Spells mainnet" Octane analysis from [projects page](https://app.octane.security/projects) OR check report from [project link](https://app.octane.security/projects/p/fa7414c7-d44a-4a2d-b767-2ed7462547a5/)
-  * [ ] IF no Octane analysis exists on the latest commit for "Sky Ecosystem: Spells mainnet", trigger a new analysis
+  * [ ] On the spell PR branch, find the latest commit that changes a file in the analysis scope (`src/DssSpell.sol` or `src/dependencies`)
+    ```
+    git log -1 --format=%H -- src/DssSpell.sol src/dependencies
+    ```
+    ```
+    Latest in-scope commit: _Insert commit hash_
+    ```
+  * [ ] IF no "Sky Ecosystem: Spells mainnet" Octane analysis exists on the latest in-scope commit or a later commit in the spell PR, trigger a new analysis
     * [ ] Ensure the project scope is standardized to only include:
       * [ ] `src/DssSpell.sol`
       * [ ] IF `src/dependencies` is present, every file under the directory
@@ -304,26 +312,31 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
     Analysis number: _Insert analysis number used_ 
     Commit hash analysis ran against: _Insert commit hash used for analysis_ 
     ```
-  * [ ] Ensure no filters are applied to the analysis results
+  * [ ] Ensure the analysis above ran against the latest in-scope commit or a later commit in the spell PR
+  * [ ] Thoroughly inspect the project settings for signs of manipulation
+    * [ ] Project type, target, and languages are correctly set as "Smart Contracts" and "Solidity"
+    * [ ] Project name is correctly set
+    * [ ] Dependency installation is enabled
   * [ ] Ensure every contract listed in on-chain dependencies has its source and ABI fetched from the correct chain
     * [ ] IF any contract has an unverified source, investigate the address (e.g. the source cannot be verified as the address is an EOA)
     * [ ] IF any contract has its source skipped or its selected chain does not match the chain it is deployed on, select the correct chain for each contract -> save -> rerun the analysis
   * [ ] Thoroughly inspect the analysis settings for signs of manipulation
-    * [ ] Project name and repository name are correctly set
+    * [ ] Repository name and PR number are correctly set
     * [ ] Branch name is set to "master"
-    * [ ] Dependency installation is enabled
   * [ ] Thoroughly inspect the analysis scope for signs of manipulation
-    * [ ] Project type, target, languages are correctly set as "Smart Contracts" and "Solidity"
     * [ ] Scope of the current analysis is set to `Targeted review` and only includes:
       * [ ] `src/DssSpell.sol`
       * [ ] IF `src/dependencies` is present, every file under the directory
       * [ ] No other files are included
   * [ ] IF any malicious or unexpected setting is found, including any configuration not listed above, address it, re-run the analysis, and redo the "Octane Review" section
     * [ ] IF it cannot be addressed, raise it to the current spell group
-  * [ ] Once Octane analysis is finished on the latest commit, review every finding and either resolve it or mark it as acknowledged with a classification and reasoning
+  * [ ] Ensure no filters are applied to the analysis results
+  * [ ] Once the Octane analysis is finished on the latest in-scope commit or a later commit in the spell PR, review every finding and either resolve it or mark it as acknowledged with a classification and reasoning
     * [ ] IF any blocking issue was found, raise it to the current spell group
     * [ ] IF any findings were addressed in the PR, the commit of the change should be added in the comment
-  * [ ] Notify reviewers once the final analysis review is complete by providing the vulnerabilities-view URL using:
+  * [ ] LIST every analysis reviewed for this spell PR (including analyses from previous rounds)
+    - Analysis number (commit hash)
+  * [ ] Notify reviewers once the final analysis review is complete by providing the vulnerabilities-view URL of every analysis reviewed for this spell PR using:
   `https://app.octane.security/projects/p/fa7414c7-d44a-4a2d-b767-2ed7462547a5/analysis/<ANALYSIS_NUMBER>/vulnerabilities?visibility=ALL`
 * [ ] Make sure all review comments are either addressed or explicitly answered
 * [ ] Make sure all items in the Exec Sheet are confirmed, OTHERWISE notify Responsible Governance Facilitator
@@ -332,10 +345,9 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
     * [ ] The command passes with no SafeHarbor updates or validation warnings
     * [ ] The command exit code is `0`
     * [ ] The reported commit matches the latest spell commit in the PR
-    * IF validation warnings are reported
-      * [ ] Stop the crafting process and notify Governance Facilitators
+    * [ ] IF validation warnings are reported, stop the crafting process and notify Governance Facilitators
 * [ ] Notify the reviewers (e.g. "Exec Hash is added, reviews are addressed")
-* [ ] IF there is new commit with spell code update, redo the "Octane Review" section above
+* [ ] IF a PR update changes the spell source, its dependencies, or its build configuration, redo the "Octane Review" section above
 
 ## Deployment Stage
 
@@ -356,7 +368,7 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
     FOUNDRY_RELEASE=vMAJOR.MINOR.PATCH
     FOUNDRY_IGNORE_AGE=0/1
     ```
-  * [ ] Confirm that the `Verify Foundry` CI step passes `${FOUNDRY_RELEASE}` and `${FOUNDRY_IGNORE_AGE}` to `make verify-foundry`
+  * [ ] Confirm that the `Verify Foundry` step in the `Tests` workflow (`.github/workflows/tests.yaml`) passes the `FOUNDRY_RELEASE` and `FOUNDRY_IGNORE_AGE` values loaded from `.github/foundry-ci.env` to `make verify-foundry`
   * [ ] Run `make verify-foundry release=vMAJOR.MINOR.PATCH ignore-age=0/1` locally with the exact values recorded from `.github/foundry-ci.env` above
     ```text
     _Insert the complete verifier output here_
@@ -379,8 +391,7 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
 * SafeHarbor Agreement post-cast reconciliation
   * [ ] Run `make safeharbor-verify` with `ETH_RPC_URL` set to the Testnet RPC, even if the spell contains no SafeHarbor updates
     * [ ] The Agreement matches the approved Sheet with no updates or validation warnings
-    * IF validation warnings are reported
-      * [ ] Stop the crafting process and notify Governance Facilitators
+    * [ ] IF validation warnings are reported, stop the crafting process and notify Governance Facilitators
 * Archive the spell using the Target Date from the Exec Doc
   * [ ] IF archiving a regular spell, run `make archive-spell` for the current date or `make archive-spell date="YYYY-MM-DD"` for a specific date
   * [ ] OTHERWISE, for an out-of-schedule spell, run `make archive-spell date="YYYY-MM-DD-oos"`
@@ -390,7 +401,7 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
   * The exact Foundry verification command run before deployment, with its release and age-waiver arguments matching CI
   * The complete verifier output
   * Confirmation that the verifier exited `0`
-  * Confirmation that the desired and installed releases match the release pinned in CI
+  * Confirmation that the desired and installed releases match `FOUNDRY_RELEASE` in `.github/foundry-ci.env`
   * A link to the deployed spell
   * A link to the created Tenderly Testnet
 * [ ] Notify the reviewers (e.g. "the spell was deployed")
