@@ -169,7 +169,7 @@
 - [ ] ilk is removed from `AutoLine`
 - [ ] ilk `line` is set to `0`
 - [ ] Global `Line` is adjusted accordingly
-- [ ] Remaining debt of the PSM urn is wiped via `vat.grab(ilk, psm, MCD_PAUSE_PROXY, MCD_VOW, -ink, -art)`
+- [ ]  IF `vat.urns(ilk, psm)` is non-zero, the remaining debt of the PSM urn is written off via `vat.grab(ilk, psm, MCD_PAUSE_PROXY, MCD_VOW, -ink, -art)`
     - [ ] `ink` and `art` are read from `vat.urns(ilk, psm)` at execution time
     - [ ] `ink` for the PSM is set to 0 on `MCD_VAT` after execution
     - [ ] `art` for the PSM and `Art` for the ilk are set to 0 on `MCD_VAT` after execution
