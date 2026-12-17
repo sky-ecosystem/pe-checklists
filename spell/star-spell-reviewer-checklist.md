@@ -116,7 +116,7 @@ This section outlines the review process and provides concrete action items for 
 ### Development Stage
 
 #### Preparation
-- [ ] Spell PR targets the repository's default branch (e.g. `master` or `main`), NOT another spell or feature branch.
+- [ ] Spell PR targets the repository's default branch (e.g. `master` or `main`).
 - [ ] Spell branch is up to date with the latest default branch (i.e. `git rev-list --count origin/<SPELL_BRANCH>..origin/<DEFAULT_BRANCH>` prints `0` after `git fetch`).
 - LIST every commit on the default branch since the last externally reviewed spell (i.e. `git log <PREVIOUS_SPELL_LAST_REVIEWED_COMMIT>..origin/<DEFAULT_BRANCH>`):
   - `COMMIT_TITLE`, URL_TO_THE_PR_OR_THE_COMMIT
