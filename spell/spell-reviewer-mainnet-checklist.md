@@ -249,6 +249,12 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
   * [ ] IF `clip.tip` is updated, ([`DssExecLib.setKeeperIncentiveFlatRate(ilk, amount)`](https://github.com/sky-ecosystem/dss-exec-lib/blob/v0.1.0/src/DssExecLib.sol)) is used
   * [ ] IF `calc.tau` is updated, ([`DssExecLib.setLinearDecrease(calc, duration)`](https://github.com/sky-ecosystem/dss-exec-lib/blob/v0.1.0/src/DssExecLib.sol)) is used
   * [ ] IF `calc.cut` or `calc.step` are updated, [`DssExecLib.setStairstepExponentialDecrease(calc, duration, pct_bps)`](https://github.com/sky-ecosystem/dss-exec-lib/blob/v0.1.0/src/DssExecLib.sol) is used
+  * IF any liquidation-related parameter is updated (`clip.*`, `calc.*`, `dog.ilk.chop`, `vat.ilk.dust` or `spotter.ilk.mat`)
+    * [ ] Liquidation penalty must be bigger than the combined keeper incentives (must to be tested via `testGeneral`)
+    * [ ] IF `chop` is set to `0`, both `tip` and `chip` must be `0`
+    * [ ] IF `dust` is set to `0`, `tip` must be `0`
+    * [ ] Auction price must reach oracle price at least 10 minutes before `tail`
+    * [ ] Auction price must stay above `cusp` for at least 20 minutes
 * IF debt ceiling or `AutoLine` configuration changes are present in the instructions
   * IF adjusted collateral type (`ilk`) have [AutoLine](https://github.com/sky-ecosystem/dss-auto-line/tree/master) enabled (`MCD_IAM_AUTO_LINE`)
     * IF collateral debt ceiling requested to be `0`
@@ -304,6 +310,8 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
     * [ ] Collateral liquidation penalty (`chop`) is set to `0` IF requested by governance
     * [ ] Flat keeper incentive (`tip`) is set to `0` IF requested by governance
     * [ ] Relative keeper incentive (`chip`) is set to `0` IF requested by governance
+    * [ ] IF `chop` is set to `0`, both `tip` and `chip` must be `0`
+    * [ ] IF `dust` is set to `0`, `tip` must be `0`
     * [ ] Max liquidation amount (`hole`) is adjusted via [`DssExecLib.setIlkMaxLiquidationAmount(ilk, amount)`](https://github.com/sky-ecosystem/dss-exec-lib/blob/v0.1.0/src/DssExecLib.sol) IF requested by governance
     * [ ] Relevant clipper contract (`MCD_CLIP_`) is active (i.e. [`stopped`](https://github.com/sky-ecosystem/dss/blob/fa4f6630afb0624d04a003e920b0d71a00331d98/src/clip.sol#L97) is `0`)
     * [ ] Liquidations are triggered via (depending on governance instruction):

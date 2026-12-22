@@ -239,6 +239,12 @@ Repo: https://github.com/sky-ecosystem/spells-mainnet
   * [ ] IF `dog.ilk.hole` or `vat.ilk.dust` is updated, `hole >= dust` holds after each call
     * [ ] IF both increase for the same `ilk`, `setIlkMaxLiquidationAmount` goes first
     * [ ] IF both decrease for the same `ilk`, `setIlkMinVaultAmount` goes first
+  * IF any liquidation-related parameter is updated (`clip.*`, `calc.*`, `dog.ilk.chop`, `vat.ilk.dust` or `spotter.ilk.mat`)
+    * [ ] Liquidation penalty must be bigger than the combined keeper incentives (must to be tested via `testGeneral`)
+    * [ ] IF `chop` is set to `0`, both `tip` and `chip` must be `0`
+    * [ ] IF `dust` is set to `0`, `tip` must be `0`
+    * [ ] Auction price must reach oracle price at least 10 minutes before `tail`
+    * [ ] Auction price must stay above `cusp` for at least 20 minutes
   * [ ] Ensure every spell variable is declared as public/internal
   * IF SafeHarbor Agreement updates are present
     * [ ] Paste the generated snippet into the spell unchanged, except for formatting; verify every calldata entry and its order match the generated payload
